@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d1vf4xeh8fcsu"]
+
+[ext_resource type="Script" uid="uid://dfqxyo48v28m4" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="SpriteFrames" uid="uid://c3domr4dswmle" path="res://player/animations/player_sprite_frames.tres" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://d0re08lw2q800" path="res://player/state/player.gd" id="3_qjkh3"]
+[ext_resource type="Script" uid="uid://br5qghkuhqskl" path="res://player/state/idle.gd" id="4_g6k8r"]
+[ext_resource type="Script" uid="uid://dp8skt4vdpy7b" path="res://player/state/walk.gd" id="5_boad6"]
+
+[node name="Player" type="CharacterBody2D" unique_id=558052151]
+script = ExtResource("1_oul6g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=626281137]
+sprite_frames = ExtResource("2_rkbax")
+animation = &"idle"
+
+[node name="PlayerState" type="Node" parent="." unique_id=816797222 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_qjkh3")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://d0re08lw2q800"
+
+[node name="Idle" type="Node" parent="PlayerState" unique_id=465658911 node_paths=PackedStringArray("_animation")]
+script = ExtResource("4_g6k8r")
+_animation = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://br5qghkuhqskl"
+
+[node name="Walk" type="Node" parent="PlayerState" unique_id=2054100051 node_paths=PackedStringArray("_player", "_animation")]
+script = ExtResource("5_boad6")
+_player = NodePath("../..")
+_animation = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://dp8skt4vdpy7b"
